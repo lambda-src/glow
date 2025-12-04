@@ -17,8 +17,8 @@ defmodule GlowClient do
   end
 
   defp login do
-    name    = Util.ask("What's you username")
-    port    = Util.ask("What port would you like to connect to") |> String.to_integer()
+    name = Util.ask("What's you username")
+    port = Util.ask("What port would you like to connect to") |> String.to_integer()
     %GlowClient{username: name, port: port}
   end
 
@@ -48,7 +48,7 @@ defmodule GlowClient do
       {:error, :closed} -> exit("Server closed connection")
       {:error, reason} -> exit(reason)
     end
-    
+
     listen(client)
   end
 

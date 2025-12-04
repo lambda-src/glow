@@ -1,8 +1,8 @@
 defmodule Util do
   alias IO.ANSI
-
-  def ask(question), do: IO.gets(question <> "?\n>") |> String.trim()
   
+  def ask(question), do: IO.gets(question <> "?\n>") |> String.trim()
+
   def ask(question, answers) do
     IO.puts(question <> "?")
     Enum.with_index(answers, fn answer, i -> IO.puts("#{i + 1}. #{answer}") end)

@@ -9,9 +9,7 @@ defmodule GlowServer do
   def start do
     server = setup()
     {:ok, socket} = :gen_tcp.listen(server.port, [:binary, packet: :raw, active: false, reuseaddr: true])
-
     IO.puts("Server listening on port: #{server.port}")
-    
     client_manager = spawn(fn -> client_manager([]) end)
     accept(socket, client_manager, server.max_connections)
   end
@@ -25,9 +23,7 @@ defmodule GlowServer do
   defp accept(socket, client_manager, max_connections) do
     {:ok, client} = :gen_tcp.accept(socket)
     send(client_manager, {:new_client, client})
-
     send(client_manager, {:max_connections_check, client, max_connections})
-
     spawn(fn -> handle_client(client, client_manager) end)
     accept(socket, client_manager, max_connections)
   end
