@@ -3,8 +3,8 @@ A terminal TCP chat client and server you can run written in Elixir
 
 ## Installation
 First install elixir and erlang then run
-```
-git clone https://github.com/lambda-src/glow/edit/main/README.md
+```bash
+git clone https://github.com/lambda-src/glow.git
 ```
 
 ## Running the app
